@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1769aa">
+  <title>HydroSleep | Water & Sleep Logger</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div class="brand-mark" aria-hidden="true">💧</div>
+      <div>
+        <p class="eyebrow">DAILY WELLNESS TRACKER</p>
+        <h1>HydroSleep</h1>
+        <p class="subtitle">Water Intake &amp; Sleep Quality Logger</p>
+      </div>
+    </header>
+
+    <section class="toolbar panel">
+      <div>
+        <label for="selectedDate">Choose a date</label>
+        <input type="date" id="selectedDate">
+      </div>
+      <button class="button button-light" id="todayButton" type="button">Go to today</button>
+    </section>
+
+    <section class="stats-grid" aria-label="Daily tracking">
+      <article class="panel tracker-card">
+        <div class="card-heading">
+          <span class="icon water-icon" aria-hidden="true">💧</span>
+          <div><h2>Water intake</h2><p>Track your daily hydration</p></div>
+        </div>
+        <div class="metric"><span id="waterTotal">0</span><small>ml</small></div>
+        <p class="goal-line">Daily goal: <strong id="waterGoalLabel">2,000 ml</strong></p>
+        <div class="progress-track"><div class="progress-fill water-fill" id="waterProgress"></div></div>
+        <p class="progress-caption" id="waterProgressText">0% of your goal</p>
+        <form id="waterForm" class="entry-form">
+          <label for="waterAmount">Add water (ml)</label>
+          <div class="input-row">
+            <input type="number" id="waterAmount" min="1" max="10000" step="1" placeholder="e.g. 250" required>
+            <button class="button button-primary" type="submit">Add</button>
+          </div>
+        </form>
+      </article>
+
+      <article class="panel tracker-card">
+        <div class="card-heading">
+          <span class="icon sleep-icon" aria-hidden="true">🌙</span>
+          <div><h2>Sleep duration</h2><p>Record your sleep hours</p></div>
+        </div>
+        <div class="metric"><span id="sleepTotal">0</span><small>hrs</small></div>
+        <p class="goal-line">Daily goal: <strong id="sleepGoalLabel">8 hours</strong></p>
+        <div class="progress-track"><div class="progress-fill sleep-fill" id="sleepProgress"></div></div>
+        <p class="progress-caption" id="sleepProgressText">0% of your goal</p>
+        <form id="sleepForm" class="entry-form">
+          <label for="sleepHours">Sleep duration (hours)</label>
+          <div class="input-row">
+            <input type="number" id="sleepHours" min="0" max="24" step="0.5" placeholder="e.g. 7.5" required>
+            <button class="button button-primary" type="submit">Save</button>
+          </div>
+        </form>
+      </article>
+    </section>
+
+    <section class="panel goals-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">PERSONAL SETTINGS</p><h2>Daily goals</h2></div>
+        <span class="section-icon" aria-hidden="true">🎯</span>
+      </div>
+      <form id="goalsForm" class="goals-form">
+        <div><label for="waterGoal">Water goal (ml)</label><input type="number" id="waterGoal" min="1" max="10000" required></div>
+        <div><label for="sleepGoal">Sleep goal (hours)</label><input type="number" id="sleepGoal" min="0.5" max="24" step="0.5" required></div>
+        <button class="button button-primary" type="submit">Save goals</button>
+      </form>
+      <p class="helper-text">Goals are editable sample targets, not medical advice.</p>
+    </section>
+
+    <section class="panel summary-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">LAST 7 DAYS</p><h2>Weekly summary</h2></div>
+        <span class="section-icon" aria-hidden="true">📊</span>
+      </div>
+      <div class="summary-grid">
+        <div class="summary-tile"><span>Average water per day</span><strong id="averageWater">0 ml</strong></div>
+        <div class="summary-tile"><span>Average sleep per recorded day</span><strong id="averageSleep">0 hrs</strong></div>
+        <div class="summary-tile"><span>Days with entries</span><strong id="daysTracked">0 / 7</strong></div>
+      </div>
+    </section>
+
+    <section class="panel history-panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">YOUR SAVED ENTRIES</p><h2>Daily history</h2></div>
+        <button class="button button-light button-small" id="clearHistoryButton" type="button">Clear all</button>
+      </div>
+      <div id="historyList" class="history-list"><p class="empty-state">No records yet. Add your first entry above.</p></div>
+    </section>
+
+    <footer>HydroSleep · OOPS Mini Project · Your data stays in this browser</footer>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
